@@ -92,11 +92,11 @@ async function buildInstance(fam: FamilyDefinition<any>, vi: number, ii: number)
     const extra = Object.keys(t.in).filter((n) => !given.some((g) => g.name === n));
     if (extra.length) throw new Error(`${key} test ${k} : entrées inconnues ${extra.join(', ')}`);
     const prefix = t.vis === 'public' ? 'p' : t.vis === 'hidden' ? 'h' : 'e';
-    return { id: `${prefix}${counts[t.vis]}`, visibility: t.vis, inputs, scene: sceneOf(fam.kind, t) } as Omit<TestCase, 'expected' | 'weight'>;
+    return { id: `${prefix}${counts[t.vis]}`, visibility: t.vis, inputs, scene: sceneOf(fam.kind, t), ...(t.lire ? { lire: t.lire } : {}) } as Omit<TestCase, 'expected' | 'weight'>;
   });
   if (counts.public < 2 || counts.hidden + counts.edge < 3 || counts.edge < 1) { fail(`${key} : tests insuffisants (${JSON.stringify(counts)}) — attendu ≥2 publics, ≥3 cachés dont ≥1 limite`); return false; }
 
-  const spec: ExecSpec = { kind: fam.kind, tools, givenVariables: given.map(({ name, type }) => ({ name, type })), expectedVariables: expected, tests: tests0 };
+  const spec: ExecSpec = { kind: fam.kind, tools, givenVariables: given.map(({ name, type }) => ({ name, type })), expectedVariables: expected, tests: tests0, member: v.member?.(p) };
   const compare = { ...DEFAULT_COMPARE, ...v.compare };
   const refCode = v.reference(p);
   const hints = v.hints(p);
@@ -141,7 +141,7 @@ async function buildInstance(fam: FamilyDefinition<any>, vi: number, ii: number)
   const ex: Exercise = {
     key, origin: 'ipa-studio', kind: fam.kind, title: `${fam.title} : ${v.label}`, statementMd,
     notions: { primary: fam.notions.primary, secondary: fam.notions.secondary }, difficulty: v.difficulty, estimatedMinutes: v.estimatedMinutes,
-    tools, givenVariables: given, expectedVariables: expected, starterCode: starter, outputFormat: v.outputFormat?.(p), compare,
+    tools, givenVariables: given, expectedVariables: expected, member: v.member?.(p), starterCode: starter, outputFormat: v.outputFormat?.(p), compare,
     tests: tests.filter((t) => t.visibility === 'public'), hints: ['', '', ''], referenceSolution: '',
     provenance: { source: `IPA Studio, famille ${fam.id}`, importedAt: new Date().toISOString(), bankVersion: POOL_VERSION, fidelity: 'exact' },
   };

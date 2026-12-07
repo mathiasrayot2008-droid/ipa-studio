@@ -40,6 +40,9 @@ export const TOOLS: Record<ToolId, Gen> = {
   moveLeft: () => 'static void moveLeft() { ipa.Env.moveLeft(); }',
   moveRight: () => 'static void moveRight() { ipa.Env.moveRight(); }',
   warmer: () => 'static boolean warmer() { return ipa.Env.warmer(); }',
+  convertirEnEntier: () => 'static int convertirEnEntier(String s) { return Integer.parseInt(s.trim()); }',
+  convertirEnReel: () => 'static double convertirEnReel(String s) { return Double.parseDouble(s.trim()); }',
+  lireEntier: () => 'static int[] __in = new int[0]; static int __ip = 0; static int lireEntier() { return __in[__ip++]; }',
   canvasSize: () => '', // width/height sont déclarés d'office pour kind « drawing »
 };
 

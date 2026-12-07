@@ -1,8 +1,8 @@
 # Rapport de validation des pools IPA Studio (ipa-1.0.0)
 
-- 23 familles, 82 variantes, **328 exercices valides**, 22 notions couvertes
-- mutants : 1008, tous tués (sinon ❌ ci-dessous)
-- aucun échec — 43 s
+- 25 familles, 90 variantes, **360 exercices valides**, 24 notions couvertes
+- mutants : 1104, tous tués (sinon ❌ ci-dessous)
+- aucun échec — 0 s
 
 - accumulation/produit-impairs (d3) : 4/4 instances valides
 - accumulation/somme-1-n (d1) : 4/4 instances valides
@@ -34,6 +34,14 @@
 - doubleBoucle/pyramide (d4) : 4/4 instances valides
 - doubleBoucle/somme-produits (d2) : 4/4 instances valides
 - doubleBoucle/triangle-nombres (d3) : 4/4 instances valides
+- fnDef/affiche (d2) : 4/4 instances valides
+- fnDef/compose (d3) : 4/4 instances valides
+- fnDef/signe (d2) : 4/4 instances valides
+- fnDef/ttc (d1) : 4/4 instances valides
+- fnTab/doubles (d3) : 4/4 instances valides
+- fnTab/ecart (d3) : 4/4 instances valides
+- fnTab/lire-somme (d4) : 4/4 instances valides
+- fnTab/somme-liste (d4) : 4/4 instances valides
 - grilleMotif/bordure (d3) : 4/4 instances valides
 - grilleMotif/damier (d3) : 4/4 instances valides
 - grilleMotif/diagonales (d4) : 4/4 instances valides

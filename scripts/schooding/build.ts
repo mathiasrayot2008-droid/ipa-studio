@@ -28,6 +28,7 @@ const TOOL_BY_NAME: Record<string, ToolId> = {
   setFillColor: 'setFillColor', rectangle: 'rectangle', isoTriangle: 'isoTriangle', circle: 'circle', line: 'line',
   startPolygon: 'startPolygon', addPoint: 'addPoint', stopPolygon: 'stopPolygon', fillCase: 'fillCase',
   moveUp: 'moveUp', moveDown: 'moveDown', moveLeft: 'moveLeft', moveRight: 'moveRight', warmer: 'warmer',
+  convertirEnEntier: 'convertirEnEntier', convertirEnReel: 'convertirEnReel', lireEntier: 'lireEntier',
 };
 
 interface RawTool { signature: string; description: string }
@@ -134,7 +135,7 @@ async function main() {
       }
       const extra = Object.keys(t.in ?? {}).filter((n) => !given.some((g) => g.name === n));
       if (extra.length) throw new Error(`${key} test ${k} : entrées inconnues ${extra.join(', ')}`);
-      return { id: `${prefix}${n}`, visibility: t.vis, inputs, scene: sceneOf(spec, t) } as Omit<TestCase, 'expected' | 'weight'>;
+      return { id: `${prefix}${n}`, visibility: t.vis, inputs, scene: sceneOf(spec, t), ...(t.lire ? { lire: t.lire } : {}) } as Omit<TestCase, 'expected' | 'weight'>;
     });
     const execSpec: ExecSpec = { kind, tools, givenVariables: given, expectedVariables: expected, tests: tests0, member: spec.member };
     const compare = { ...DEFAULT_COMPARE, ...spec.compare };

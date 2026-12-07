@@ -574,6 +574,97 @@ for (int i = 0; i < mots.length; i++) {
 - Ajouter l'espace après chaque mot : la phrase finit alors par un espace en trop.
 - Utiliser \`mots.length()\` (parenthèses de String) au lieu de \`mots.length\` (tableau).`,
   },
+  {
+    id: 'N23', notion: 'N23-fonctions-definition', title: 'Fonctions : définir et appeler',
+    summary: 'Une fonction a un type de retour, un nom, des paramètres et un return ; une procédure (void) affiche sans rien retourner ; une fonction peut en appeler une autre.',
+    body: `**À retenir**
+
+\`\`\`java
+// fonction : retourne une valeur
+double aireRectangle(double largeur, double hauteur) {
+    return largeur * hauteur;
+}
+
+// procédure : ne retourne rien (void), elle affiche
+void saluer(String nom) {
+    affiche("Salut " + nom + " !");
+}
+
+// une fonction qui en appelle une autre
+double aireCadre(double l1, double h1, double l2, double h2) {
+    if (l1 > l2) {
+        return aireRectangle(l1, h1) - aireRectangle(l2, h2);
+    } else {
+        return aireRectangle(l2, h2) - aireRectangle(l1, h1);
+    }
+}
+\`\`\`
+
+- Le **prototype** (la première ligne) donne : le **type de retour**, le **nom**, puis les **paramètres** (type + nom) entre parenthèses.
+- \`return\` donne le résultat **et termine** la fonction : le code écrit après n'est jamais exécuté.
+- Un paramètre se comporte comme une variable déjà initialisée dans la fonction.
+- \`void\` = ne retourne rien. On l'appelle comme une instruction : \`saluer("Ben");\`. Une fonction qui retourne une valeur s'utilise dans une expression : \`double a = aireRectangle(2.0, 3.0);\`.
+- Pour renvoyer « rien » à la place d'une chaîne, on retourne \`null\` (par exemple pour un numéro de mois invalide).
+- Une fonction peut **appeler** une autre fonction : écris d'abord les petites fonctions, puis celle qui les utilise.
+- Nom de fonction en *camelCase* : \`aireRectangle\`, \`prixTotal\`.
+
+**Pièges courants**
+
+- Oublier le \`return\` (ou ne pas le mettre dans **tous** les cas d'un \`if\`).
+- Écrire \`void\` pour une fonction qui doit retourner une valeur.
+- Écrire un espace entre le nom et la parenthèse dans l'énoncé qui l'interdit, ou changer le nom de la fonction demandée.
+- Déclarer à nouveau le paramètre dans le corps de la fonction.`,
+  },
+  {
+    id: 'N24', notion: 'N24-fonctions-tableaux-chaines', title: 'Fonctions : tableaux, chaînes et saisie',
+    summary: 'Une fonction peut recevoir un tableau ou une chaîne, retourner un tableau, découper avec split, lire des entiers avec lireEntier().',
+    body: `**À retenir**
+
+\`\`\`java
+// tableau en paramètre, tableau en retour
+int[] decoupeDuree(int secondes) {
+    int[] r = new int[3];
+    r[0] = secondes / 3600;
+    r[1] = (secondes % 3600) / 60;
+    r[2] = secondes % 60;
+    return r;
+}
+
+// chaîne en paramètre : split + convertirEnEntier
+int compteGrands(String liste, int seuil) {
+    String[] morceaux = liste.split(",");
+    int nb = 0;
+    for (int i = 0; i < morceaux.length; i++) {
+        if (convertirEnEntier(morceaux[i]) > seuil) {
+            nb++;
+        }
+    }
+    return nb;
+}
+
+// saisie : lireEntier() lit un entier à chaque appel
+int[] lireDeuxEntiers() {
+    int[] t = new int[2];
+    t[0] = lireEntier();
+    t[1] = lireEntier();
+    return t;
+}
+\`\`\`
+
+- Un tableau passé en paramètre n'est **pas copié** : la fonction travaille sur le même tableau que l'appelant. Pour retourner un résultat sans modifier l'original, crée un **nouveau tableau** (\`new int[...]\`).
+- Le type d'une fonction qui retourne un tableau s'écrit \`int[]\`, \`double[]\`, \`String[]\`.
+- \`split("-")\` découpe une chaîne en morceaux (des \`String\`) ; \`convertirEnEntier\` / \`convertirEnReel\` les transforment en nombres. Les morceaux se comparent avec \`equals\`, jamais \`==\`.
+- Pour retrouver un élément dans une liste (un prix, un nom), parcours un tableau et compare avec \`equals\`. Deux tableaux **parallèles** (noms et prix par exemple) se parcourent avec le même indice.
+- Pour une somme de puissances (1, x, x², …), garde une variable \`puissance\` que tu multiplies par \`x\` à chaque tour.
+- \`lireEntier()\` lit une nouvelle valeur à **chaque appel** : ne l'appelle pas deux fois si tu n'en veux qu'une.
+
+**Pièges courants**
+
+- Oublier de retourner le tableau, ou en retourner un trop court (\`new int[n - 1]\`).
+- Comparer deux chaînes avec \`==\` au lieu de \`equals\`.
+- Appeler \`lireEntier()\` dans une condition **et** dans le corps : on lit deux valeurs au lieu d'une.
+- Confondre \`tab.length\` (tableau, sans parenthèses) et \`texte.length()\` (chaîne).`,
+  },
 ];
 
 export const FICHE_BY_NOTION = new Map(FICHES.map((f) => [f.notion, f]));

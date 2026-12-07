@@ -18,6 +18,8 @@ export interface SpecTest {
   /** Dimensions de grille si elles ne se déduisent pas des entrées (largeur/hauteur/taille). */
   grid?: { largeur: number; hauteur: number };
   canvas?: { width: number; height: number };
+  /** Entiers servis par lireEntier(), dans l'ordre. */
+  lire?: number[];
 }
 export interface Spec {
   id: number;

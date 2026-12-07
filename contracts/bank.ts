@@ -11,7 +11,8 @@ export type NotionId =
   | 'N12-grille-coordonnees' | 'N13-tableaux-bases' | 'N14-parcours-tableau'
   | 'N15-tableaux-construction' | 'N16-tableaux-2d' | 'N17-aplatissement-transposition'
   | 'N18-string-bases' | 'N19-string-parcours' | 'N20-string-comparaison'
-  | 'N21-string-transformation' | 'N22-string-mots';
+  | 'N21-string-transformation' | 'N22-string-mots'
+  | 'N23-fonctions-definition' | 'N24-fonctions-tableaux-chaines';
 
 export interface Notion {
   id: NotionId;
@@ -33,7 +34,8 @@ export type ToolId =
   | 'PI' | 'pgcd' | 'sqrt' | 'sin' | 'cos' | 'distance'
   | 'setFillColor' | 'rectangle' | 'isoTriangle' | 'circle' | 'line'
   | 'startPolygon' | 'addPoint' | 'stopPolygon'
-  | 'fillCase' | 'moveUp' | 'moveDown' | 'moveLeft' | 'moveRight' | 'warmer' | 'canvasSize';
+  | 'fillCase' | 'moveUp' | 'moveDown' | 'moveLeft' | 'moveRight' | 'warmer' | 'canvasSize'
+  | 'convertirEnEntier' | 'convertirEnReel' | 'lireEntier';
 
 /** Configuration d'un outil dans un exercice (copiée de la description Schooding, jamais devinée). */
 export interface ToolConfig {
@@ -53,6 +55,7 @@ export interface TestCase {
   weight: number;                                  // défaut : public 1, hidden 2, edge 2
   inputs: Record<string, JavaValue>;               // ordre = ordre des paramètres de __run
   stdin?: string;                                  // kind 'program'
+  lire?: number[];                                 // entiers servis, dans l'ordre, par lireEntier() (outil lireEntier)
   scene?: { grid?: { largeur: number; hauteur: number }; canvas?: { width: number; height: number };
             runner?: RunnerMap };
   expected: ExpectedResult;                        // calculé au build en exécutant la référence
@@ -114,7 +117,7 @@ export interface Exercise {
 // ───────────────────────── Familles (générateur) ─────────────────────────
 /** Valeur JSON d'un test (avant typage) : l'auteur d'une famille écrit des valeurs simples, le build les type d'après `given`. */
 export type FamValue = number | string | boolean | FamValue[];
-export interface FamTest { vis: 'public' | 'hidden' | 'edge'; in: Record<string, FamValue>; scene?: TestCase['scene'] }
+export interface FamTest { vis: 'public' | 'hidden' | 'edge'; in: Record<string, FamValue>; scene?: TestCase['scene']; lire?: number[] }
 
 /**
  * Défini en TypeScript dans bank/families/<id>.ts ; exécuté au BUILD (Node + vrai JDK) pour produire les pools.
@@ -139,6 +142,8 @@ export interface FamilyVariant<P> {
   given(p: P): { name: string; type: JavaType; description: string }[];
   expect(p: P): { name: string; type: JavaType; declareOnly?: boolean }[];
   tools?(p: P): ToolId[];
+  /** kind 'members' : appel de la fonction de l'étudiant (les `given` sont ses arguments) ; `result` = type retourné. */
+  member?(p: P): { call: string; result?: JavaType };
   outputFormat?(p: P): string | undefined;
   starter?(p: P): string;            // défaut : commentaire listant les variables fournies
   reference(p: P): string;           // solution Java (fragment), validée au build

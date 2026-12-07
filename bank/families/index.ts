@@ -15,6 +15,8 @@ import strComparaison from './strComparaison';
 import strCompte from './strCompte';
 import strMots from './strMots';
 import strTransfo from './strTransfo';
+import fnDef from './fnDef';
+import fnTab from './fnTab';
 import switchMenu from './switchMenu';
 import tab2DConv from './tab2DConv';
 import tab2DInit from './tab2DInit';
@@ -24,4 +26,4 @@ import tabStat from './tabStat';
 import tranches from './tranches';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const FAMILIES: FamilyDefinition<any>[] = [convUnites, minMaxN, accumulation, diviseurs, tabStat, tabInsertion, tab2DInit, strCompte, strAcces, grilleMotif, switchMenu, tranches, tabDeclAcces, affectations, predicats, compteurs, doubleBoucle, tab2DConv, strComparaison, strTransfo, strMots, appelsMath, dessinScene];
+export const FAMILIES: FamilyDefinition<any>[] = [convUnites, minMaxN, accumulation, diviseurs, tabStat, tabInsertion, tab2DInit, strCompte, strAcces, grilleMotif, switchMenu, tranches, tabDeclAcces, affectations, predicats, compteurs, doubleBoucle, tab2DConv, strComparaison, strTransfo, strMots, appelsMath, dessinScene, fnDef, fnTab];

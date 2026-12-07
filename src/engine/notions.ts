@@ -29,6 +29,8 @@ export const NOTIONS: Notion[] = [
   n('N20-string-comparaison', 'String : comparaison', 9, ['N18-string-bases', 'N07-conditions-cascades'], ['equals', 'equalsIgnoreCase']),
   n('N21-string-transformation', 'String : transformation', 10, ['N18-string-bases'], ['substring', 'majuscules / minuscules', 'replace', 'endsWith']),
   n('N22-string-mots', 'String : mots et split', 10, ['N19-string-parcours', 'N21-string-transformation'], ['split', 'reconstruction', 'mot par mot']),
+  n('N23-fonctions-definition', 'Fonctions : définir et appeler', 11, ['N03-appels-fonctions', 'N04-if-else'], ['prototype', 'paramètres', 'return', 'procédure (void)', 'fonction qui en appelle une autre']),
+  n('N24-fonctions-tableaux-chaines', 'Fonctions : tableaux, chaînes et saisie', 12, ['N23-fonctions-definition', 'N14-parcours-tableau', 'N22-string-mots'], ['tableau en paramètre', 'tableau retourné', 'split dans une fonction', 'lireEntier']),
 ];
 
 export const LAST_SESSION = Math.max(...NOTIONS.map((x) => x.sessionNumber));

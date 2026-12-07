@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { FICHES } from '../../src/content/fiches';
 
-// Fiches de cours : 22 notions, ancres #N08, recherche, rendu du code, affichage mobile.
+// Fiches de cours : 24 notions, ancres #N08, recherche, rendu du code, affichage mobile.
 test.use({ viewport: { width: 1280, height: 800 } });
 
-test('fiches : 22 notions, ancre, recherche, rendu', async ({ page }) => {
-  expect(FICHES).toHaveLength(22);
-  expect(new Set(FICHES.map((f) => f.id)).size).toBe(22);
+test('fiches : 24 notions, ancre, recherche, rendu', async ({ page }) => {
+  expect(FICHES).toHaveLength(24);
+  expect(new Set(FICHES.map((f) => f.id)).size).toBe(24);
 
   await page.goto('/#/fiches');
-  await expect(page.getByTestId('fiches').locator('> li')).toHaveCount(22);
+  await expect(page.getByTestId('fiches').locator('> li')).toHaveCount(24);
 
   // Ancre : la fiche demandée est ouverte et visible.
   await page.goto('/#/fiches#N08');

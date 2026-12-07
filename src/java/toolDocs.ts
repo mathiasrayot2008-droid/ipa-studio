@@ -32,6 +32,9 @@ export function toolDoc(c: ToolConfig): ToolDoc {
     case 'moveLeft': return { kind: 'runner', signature: 'void moveLeft()', description: 'Déplace le personnage d\'une case vers l\'ouest.' };
     case 'moveRight': return { kind: 'runner', signature: 'void moveRight()', description: 'Déplace le personnage d\'une case vers l\'est.' };
     case 'warmer': return { kind: 'runner', signature: 'boolean warmer()', description: 'Retourne true si le dernier déplacement nous a rapproché du but, false autrement.' };
+    case 'convertirEnEntier': return { kind: 'math', signature: 'int convertirEnEntier(String s)', description: 'Retourne l\'entier représenté par la chaîne de caractères passée en paramètre.' };
+    case 'convertirEnReel': return { kind: 'math', signature: 'double convertirEnReel(String s)', description: 'Retourne le réel représenté par la chaîne de caractères passée en paramètre.' };
+    case 'lireEntier': return { kind: 'math', signature: 'int lireEntier()', description: 'Lit et retourne un entier lu sur l\'entrée standard.' };
     case 'canvasSize': return { kind: 'draw', signature: 'int width, height', description: 'Dimensions de la toile.' };
   }
 }

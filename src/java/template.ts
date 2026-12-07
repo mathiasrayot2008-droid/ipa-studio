@@ -8,7 +8,7 @@ export interface ExecSpec {
   tools: ToolConfig[];
   givenVariables: { name: string; type: JavaType }[];
   expectedVariables: { name: string; type: JavaType; declareOnly?: boolean }[];
-  tests: Pick<TestCase, 'id' | 'inputs' | 'scene'>[];
+  tests: Pick<TestCase, 'id' | 'inputs' | 'scene' | 'lire'>[];
   /** kind 'members' : appel de la fonction de l'étudiant ; `result` = type de la valeur retournée (capturée sous le nom « resultat »). */
   member?: { call: string; result?: JavaType };
 }
@@ -62,8 +62,9 @@ export function buildProject(spec: ExecSpec, studentCode: string, opts: BuildOpt
       return javaLiteral(v.type, jv.value);
     });
     const scene = sceneArray(spec.kind, t);
+    const lire = t.lire ? ` __Env.__in = new int[]{${t.lire.join(',')}}; __Env.__ip = 0;` : '';
     const dims = spec.kind === 'drawing' ? ` __Env.width = ${scene[0]}; __Env.height = ${scene[1]};` : '';
-    return `    if (ipa.Driver.test(${JSON.stringify(t.id)}, new int[]{${scene.join(',')}})) {${dims} try { __run(${args.join(', ')}); } catch (Throwable __e) { ipa.Driver.fail(__e); } } ipa.Driver.end();`;
+    return `    if (ipa.Driver.test(${JSON.stringify(t.id)}, new int[]{${scene.join(',')}})) {${dims}${lire} try { __run(${args.join(', ')}); } catch (Throwable __e) { ipa.Driver.fail(__e); } } ipa.Driver.end();`;
   });
 
   // 'members' : le code de l'étudiant (méthodes) est au niveau de la classe ; __run appelle sa méthode sur une instance (static ou non).
